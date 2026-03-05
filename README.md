@@ -1,33 +1,83 @@
-﻿# Calificaciones2 - LEMP (Nginx + PHP-FPM + MariaDB)
+﻿# Stack LEMP Profesional con Nginx, PHP-FPM y MariaDB
 
-Configuracion clasica Linux de aplicaciones web en stack LEMP.
+Despliegue clásico de servidores Linux para aplicaciones web dinámicas, separando capa web, runtime PHP y motor de base de datos.
 
-## Arquitectura
+## Descripción
 
-- `nginx`: servidor web y enrutamiento.
-- `php-fpm`: ejecucion de backend PHP.
-- `db`: MariaDB para persistencia.
+Esta arquitectura implementa el patrón LEMP completo en contenedores, ideal para portafolio de administración de servidores.
 
-## Levantar
+## ¿Qué hace este proyecto?
+
+- Nginx recibe tráfico HTTP y enruta al runtime PHP-FPM.
+- PHP ejecuta lógica backend y consulta base de datos.
+- MariaDB persiste información de aplicación.
+- Docker Compose orquesta toda la topología.
+
+## Características Principales
+
+| Característica | Descripción |
+|---|---|
+| Arquitectura LEMP | Nginx + PHP-FPM + MariaDB |
+| Separación por capas | Web, app y datos desacoplados |
+| Conectividad interna | Red de servicios por nombre (`db`, `php-fpm`) |
+| Persistencia | Volumen dedicado para MariaDB |
+
+## Stack Tecnológico
+
+- Nginx 1.27
+- PHP 8.3 FPM
+- MariaDB 11.4
+- Docker / Docker Compose
+
+## Instalación y Uso
+
+### Levantar entorno
 
 ```bash
 docker compose up -d --build
 ```
 
-Abrir: `http://localhost:8090`
+### Probar
 
-## Variables
+- Aplicación: `http://localhost:8090`
+- Respuesta esperada: estado del servicio + estado de conexión a base de datos.
 
-- `NGINX_PORT`
-- `DB_NAME`
-- `DB_USER`
-- `DB_PASSWORD`
-- `DB_ROOT_PASSWORD`
+## Variables de Entorno
 
-## Valor para perfil
+| Variable | Descripción |
+|---|---|
+| `NGINX_PORT` | Puerto público del servidor web |
+| `DB_NAME` | Nombre de base de datos de la app |
+| `DB_USER` | Usuario no-root para la aplicación |
+| `DB_PASSWORD` | Clave del usuario de aplicación |
+| `DB_ROOT_PASSWORD` | Clave root de MariaDB |
 
-- Dominio de stack LEMP de servidor Linux.
-- Separacion limpia web/runtime/database en contenedores.
+## Flujo de Funcionamiento
+
+1. Cliente entra por Nginx (`:8090`).
+2. Nginx delega scripts PHP a `php-fpm:9000`.
+3. PHP establece conexión PDO contra `db`.
+4. MariaDB responde y la app devuelve JSON.
+
+## Estructura del Proyecto
+
+```text
+.
+├── Dockerfile
+├── docker-compose.yml
+├── .env
+├── php/
+│   ├── index.php
+│   └── www.conf
+└── nginx/
+    └── default.conf
+```
+
+## Casos de Uso
+
+- Portales PHP empresariales en Linux.
+- Migración de apps legacy a contenedores.
+- Base para hardening posterior (TLS, WAF, backups, failover).
 
 ---
 
